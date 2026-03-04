@@ -1,0 +1,924 @@
+/* LUXURY DARK ACADEMIA: THE ARCHIVE EDITION */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Montserrat:wght@200;400&display=swap');
+
+:root {
+    --bg: #0a0a0a;
+    --gold: #c5a059;
+    --gold-dim: #8c6d31;
+    --gold-light: #e2d1a7;
+    --text-primary: #e5e5e5;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    --font-serif: 'EB Garamond', serif;
+    --font-heading: 'Cinzel', serif;
+    --font-sans: 'Montserrat', sans-serif;
+    --border: rgba(197, 160, 89, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Atmosphere */
+.site-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% -20%, rgba(197, 160, 89, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 120%, rgba(197, 160, 89, 0.03) 0%, transparent 50%);
+}
+
+.site-atmosphere::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://www.transparenttextures.com/patterns/carbon-fibre-big.png');
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* Navigation */
+.site-header {
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-heading);
+    letter-spacing: 4px;
+}
+
+.logo-class {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.logo-sep {
+    color: var(--border);
+    font-weight: 200;
+}
+
+.logo-inst {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.main-nav {
+    display: flex;
+    gap: 3rem;
+}
+
+.nav-link {
+    font-family: var(--font-sans);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+}
+
+.nav-link:hover {
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+/* The Great Hall Immersive Layer */
+.great-hall-layer {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    background: #000;
+    overflow: hidden;
+    z-index: 10;
+    transition: opacity 2s ease;
+}
+
+.hall-parallax-bg {
+    position: absolute;
+    inset: -50px;
+    background-image:
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.8), rgba(0, 0, 0, 0.95)),
+        url('https://images.unsplash.com/photo-1510003314333-e73703b4469e?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    filter: blur(5px) brightness(0.4);
+    transform: scale(1.1);
+}
+
+.hall-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 20%, #000 100%);
+    z-index: 2;
+}
+
+.magical-dust {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.dust-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    opacity: 0;
+    animation: dustFly 8s infinite linear;
+}
+
+@keyframes dustFly {
+    0% {
+        transform: translate(0, 0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.4;
+    }
+
+    80% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translate(100px, -100px);
+        opacity: 0;
+    }
+}
+
+.hall-entrance {
+    position: relative;
+    z-index: 5;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.entrance-content {
+    max-width: min(800px, 90%);
+    padding: 1rem;
+}
+
+.hall-label {
+    font-family: var(--font-sans);
+    color: var(--gold);
+    letter-spacing: clamp(6px, 1.8vw, 12px);
+    font-size: clamp(0.7rem, 1.6vw, 0.8rem);
+    display: block;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInDown 1s forwards 1s;
+}
+
+.hall-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    letter-spacing: clamp(6px, 2vw, 20px);
+    color: #fff;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInUp 1.5s forwards 1.5s;
+}
+
+.hall-desc {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1rem, 2.2vw, 1.4rem);
+    color: var(--text-secondary);
+    margin-bottom: 4rem;
+    opacity: 0;
+    animation: fadeIn 2s forwards 2s;
+}
+
+.hall-enter-btn {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: clamp(1rem, 2vw, 1.5rem) clamp(2rem, 5vw, 4rem);
+    font-family: var(--font-sans);
+    letter-spacing: clamp(3px, 0.8vw, 5px);
+    font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+    cursor: pointer;
+    transition: all 0.5s ease;
+    opacity: 0;
+    animation: fadeIn 2s forwards 2.5s;
+    overflow: hidden;
+    position: relative;
+}
+
+.hall-enter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.hall-enter-btn:hover::before {
+    left: 100%;
+}
+
+.hall-enter-btn:hover {
+    background: var(--gold);
+    color: #000;
+    box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Original Hero Styles - Refined */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 16px;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 8vw, 7rem);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-weight: 400;
+    letter-spacing: clamp(-1px, -0.2vw, -2px);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1.2s forwards 0.5s;
+}
+
+.hero-subtitle {
+    font-family: var(--font-heading);
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    color: var(--gold);
+    letter-spacing: clamp(6px, 1.5vw, 12px);
+    text-transform: uppercase;
+    margin-top: 2rem;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1.5s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Gallery Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 4% 100px;
+}
+
+.grid-graduates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 4rem 2rem;
+}
+
+/* Editorial Card Layout */
+.grad-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    align-items: start;
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grad-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 30px 30px 60px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.grad-image-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+    z-index: 2;
+    pointer-events: none;
+    transition: inset 0.6s ease;
+}
+
+.grad-card:hover .grad-image-wrapper::before {
+    inset: 10px;
+    border-color: var(--gold);
+}
+
+.grad-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) brightness(0.7) contrast(1.2);
+    transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.grad-card:hover .grad-image {
+    filter: grayscale(0) brightness(1) contrast(1);
+    transform: scale(1.1);
+}
+
+/* Vertical Editorial Tag */
+.card-sidebar {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 2rem;
+}
+
+.card-tag {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-sans);
+    color: var(--gold);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.card-number {
+    font-family: var(--font-heading);
+    color: var(--gold-dim);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 200;
+}
+
+/* Overlapping Info */
+.card-info {
+    position: relative;
+    padding-top: 0;
+    margin-top: -2.5rem;
+    margin-left: -1.25rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.card-name {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 3.2vw, 3.2rem);
+    color: #fff;
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -2px;
+    text-shadow: 10px 10px 30px rgba(0, 0, 0, 0.8);
+    transition: transform 0.8s ease;
+}
+
+.grad-card:hover .card-name {
+    transform: translateX(20px);
+}
+
+.card-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: clamp(0.9rem, 1.1vw, 1.1rem);
+    line-height: 1.5;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1rem 1.25rem;
+    border-left: 1px solid var(--gold);
+    pointer-events: auto;
+}
+
+/* Minimalist Stats - Only on Hover */
+.magic-stats {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+    margin-top: clamp(1rem, 2vw, 2rem);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s ease;
+}
+
+.grad-card:hover .magic-stats {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-item {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.stat-value {
+    display: block;
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+}
+
+/* Footer */
+.site-footer {
+    padding: 100px 4% 60px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 5vw, 4rem);
+    color: var(--gold);
+    opacity: 0.2;
+    letter-spacing: clamp(8px, 2vw, 20px);
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.footer-content p {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-dim);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+}
+
+/* Remove old tacky elements */
+.floating-candles,
+.cursor-spark,
+.magical-overlay,
+.particles-container {
+    display: none !important;
+}
+
+/* Magical Popup (Revelio Spell Effect) */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-container {
+    width: 95%;
+    max-width: 850px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #0a0a0a;
+    border: 1px solid var(--border);
+    position: relative;
+    padding: 2.5rem;
+    transform: scale(0.8) rotateX(-20deg);
+    filter: blur(20px);
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-overlay.is-open .modal-container {
+    transform: scale(1) rotateX(0);
+    filter: blur(0);
+}
+
+.modal-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.modal-image-frame {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 50px rgba(197, 160, 89, 0.2);
+}
+
+#modal-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-name {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+}
+
+.modal-quote-wrap {
+    margin-bottom: 2rem;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    cursor: pointer;
+    line-height: 1;
+    transition: 0.3s;
+    z-index: 100;
+}
+
+.modal-close:hover {
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* Magic Stats in Modal */
+.magic-stats.active {
+    opacity: 1;
+    transform: none;
+    display: flex;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* Revelio Manifestation Effect */
+@keyframes revelio {
+    0% {
+        clip-path: circle(0% at 50% 50%);
+        filter: brightness(5) blur(20px);
+    }
+
+    100% {
+        clip-path: circle(150% at 50% 50%);
+        filter: brightness(1) blur(0);
+    }
+}
+
+.modal-overlay.is-open .modal-content {
+    animation: revelio 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* The Archive Library Section */
+.library-section {
+    padding: 60px 4% 100px;
+    border-top: 1px solid var(--border);
+}
+
+.library-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    letter-spacing: clamp(-1px, -0.15vw, -2px);
+}
+
+.library-description {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-secondary);
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    margin-bottom: clamp(2rem, 5vw, 5rem);
+    max-width: min(600px, 90%);
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.archive-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    padding: clamp(1.5rem, 3vw, 3rem);
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.archive-card:hover {
+    background: rgba(197, 160, 89, 0.05);
+    border-color: var(--gold);
+    transform: translateY(-10px);
+}
+
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.archive-year {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--gold-dim);
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.archive-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.archive-text {
+    font-family: var(--font-serif);
+    color: var(--text-secondary);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+}
+
+.archive-tags {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+/* Gallery Specific Modal Styles */
+.gallery-modal-container {
+    max-width: 1200px;
+    padding: 2rem;
+}
+
+.gallery-modal-content {
+    display: block !important;
+}
+
+.modal-full-img {
+    position: relative;
+    width: 100%;
+}
+
+#modal-gallery-img {
+    width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+    border: 1px solid var(--border);
+}
+
+.gallery-modal-caption {
+    margin-top: 2rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Responsive Modal */
+@media (max-width: 900px) {
+    .modal-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .modal-container {
+        padding: 2rem;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-name {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        height: 72px;
+        padding: 0 4%;
+    }
+
+    .logo-area {
+        letter-spacing: 3px;
+        gap: 0.75rem;
+    }
+
+    .logo-class {
+        font-size: 1rem;
+    }
+
+    .logo-inst {
+        font-size: 0.75rem;
+    }
+
+    .container {
+        padding: 0 4% 110px;
+    }
+
+    .grid-graduates {
+        grid-template-columns: 1fr;
+    }
+
+    .grad-card {
+        grid-template-columns: 60px 1fr;
+        gap: 1.5rem;
+    }
+
+    .card-info {
+        margin-top: -1.5rem;
+        margin-left: -0.5rem;
+    }
+
+    .hero-title {
+        font-size: 12vw;
+    }
+
+    .nav-link {
+        display: none;
+    }
+
+    .site-footer {
+        padding: 110px 4% 70px;
+    }
+
+    .footer-logo {
+        font-size: 2.6rem;
+        letter-spacing: 12px;
+        margin-bottom: 3rem;
+    }
+
+    .hall-desc {
+        font-size: clamp(0.9rem, 2vw, 1.2rem);
+    }
+
+    .library-section {
+        padding: 70px 4% 110px;
+    }
+
+    .archive-header {
+        margin-bottom: 1.25rem;
+    }
+
+    .archive-text {
+        margin-bottom: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        height: 64px;
+        padding: 0 4%;
+    }
+
+    .logo-area {
+        letter-spacing: 2px;
+        gap: 0.5rem;
+    }
+
+    .logo-sep {
+        display: none;
+    }
+
+    .container {
+        padding: 0 4% 90px;
+    }
+
+    .grid-graduates {
+        gap: 4rem 1.5rem;
+    }
+
+    .grad-card {
+        grid-template-columns: 48px 1fr;
+        gap: 1.25rem;
+    }
+
+    .card-tag {
+        letter-spacing: 3px;
+    }
+
+    .card-info {
+        margin-top: -1.25rem;
+        margin-left: 0;
+    }
+
+    .site-footer {
+        padding: 90px 4% 60px;
+    }
+
+    .footer-logo {
+        font-size: 2.1rem;
+        letter-spacing: 8px;
+        margin-bottom: 3rem;
+    }
+
+    .library-section {
+        padding: 50px 4% 90px;
+    }
+
+    .archive-card {
+        padding: 1.25rem;
+    }
+
+    .archive-header {
+        margin-bottom: 1rem;
+    }
+
+    .archive-text {
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+    }
+
+    .archive-tags {
+        gap: 1rem;
+    }
+}
